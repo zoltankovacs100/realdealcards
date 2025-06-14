@@ -52,7 +52,7 @@ const cardTexts = [
   { text: "Céltudatosság", category: "Személyes Fejlődés, Tudás, Tanulás" },
   { text: "Biztonság", category: "Biztonság, Stabilitás" },
   { text: "Kapcsolatok", category: "Emberi Kapcsolatok, Közösség" },
-  { text: "Felelosség", category: "Személyes Fejlődés, Tudás, Tanulás" },
+  { text: "Felelősség", category: "Személyes Fejlődés, Tudás, Tanulás" },
   { text: "Motiválás / mások ösztönzése", category: "Magasabb Rendű Célok és Hozzájárulás" },
   { text: "Magánélet", category: "Életstílus, Szabadság, Élmények" },
   { text: "Elsőnek lenni", category: "Siker és Teljesítmény" },

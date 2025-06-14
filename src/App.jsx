@@ -88,23 +88,23 @@ function App() {
   const handleDownloadImage = async () => {
     const element = pageRef.current;
     if (!element) return;
-  
+
     // Optional: temporarily unflip cards if needed
     setCards((prev) => prev.map((card) => ({ ...card, flipped: false })));
     await new Promise((res) => setTimeout(res, 200));
-  
+
     const canvas = await html2canvas(element, {
       scale: 2,
       useCORS: true,
     });
-  
+
     const image = canvas.toDataURL("image/png");
     const link = document.createElement("a");
     link.href = image;
     link.download = "real-deal-cards.png";
     link.click();
   };
-  
+
 
   const handleReset = () => {
     setCards((prevCards) =>
@@ -126,7 +126,7 @@ function App() {
         </h1>
 
         <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 w-full max-w-7xl"
-                ref={pageRef}>
+          ref={pageRef}>
           {cards.map((card) => (
             <Card
               key={card.id}
