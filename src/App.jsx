@@ -3,6 +3,9 @@ import Card from './components/Card';
 import cardTexts from './assets/cardTexts';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { useMemo } from 'react';
+import { LayoutGroup, motion } from 'framer-motion';
+
 
 const generateCards = () => {
   return cardTexts.map((card, index) => ({
@@ -13,6 +16,10 @@ const generateCards = () => {
     selectionStage: 'none',
   }));
 };
+
+
+const stageRank = { red: 0, blue: 1, green: 2, none: 3 };
+
 
 function App() {
   const pageRef = useRef();
@@ -29,6 +36,16 @@ function App() {
   const redCount = cards.filter((c) => c.selectionStage === 'red').length;
 
   const allSelected = greenCount === 10 && blueCount === 5 && redCount === 1;
+
+  const displayedCards = useMemo(() => {
+    // Before 10 greens, keep the original order.
+    if (greenCount < 10) return cards;
+
+    // Copy + sort; never mutate the real state array.
+    return [...cards].sort(
+      (a, b) => stageRank[a.selectionStage] - stageRank[b.selectionStage]
+    );
+  }, [cards, greenCount]);
 
   useEffect(() => {
     if (allSelected) {
@@ -105,6 +122,11 @@ function App() {
     link.click();
   };
 
+  if (greenCount === 10) {
+
+    cards.sort
+
+  }
 
   const handleReset = () => {
     setCards((prevCards) =>
@@ -121,21 +143,46 @@ function App() {
       <div
         className="flex flex-col justify-center items-center min-h-screen w-full bg-gradient-to-br from-[#ffffff] to-[#0affad] p-6 select-none"
       >
-        <h1 className="text-3xl font-bold mb-8 text-[#111827]">
+        <h1 className="text-3xl font-bold mb-8 mt-5 text-[#111827]">
           Real Deal Cards
         </h1>
+        <div className='flex items-center mb-8'>
+          <h2 className="text-2xl font-bold m-3 text-green-600">Zöld: még {10 - greenCount}</h2>
+          <h2 className="text-2xl font-bold m-3 text-blue-600">Kék: még {5 - blueCount}</h2>
+          <h2 className="text-2xl font-bold m-3 text-red-600">Piros: még {1 - redCount}</h2>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 w-full max-w-7xl"
-          ref={pageRef}>
-          {cards.map((card) => (
-            <Card
-              key={card.id}
-              card={card}
-              onCardClick={() => handleCardClick(card.id)}
-              showCategory={showCategories}
-            />
-          ))}
         </div>
+
+
+        <LayoutGroup>
+          <div
+            className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4
+               w-full max-w-7xl"
+            ref={pageRef}
+          >
+            {displayedCards.map(card => (
+              <motion.div
+                key={card.id}
+                layout
+                transition={{
+                  layout: {
+                    type: 'spring',
+                    stiffness: 100,
+                    damping: 30
+                  }
+                }}
+              >
+                <Card
+                  card={card}
+                  onCardClick={() => handleCardClick(card.id)}
+                  showCategory={showCategories}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </LayoutGroup>
+
+
 
         <div className="flex justify-center gap-4 mt-8">
           <button

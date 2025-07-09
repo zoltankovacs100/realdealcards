@@ -34,6 +34,7 @@ function Card({ card, onCardClick, showCategory }) {
       }}
       onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
       onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+      className="aspect-[3/4]"
     >
       {/* CATEGORY */}
       {showCategory && category && (
