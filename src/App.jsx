@@ -38,10 +38,9 @@ function App() {
   const allSelected = greenCount === 10 && blueCount === 5 && redCount === 1;
 
   const displayedCards = useMemo(() => {
-    // Before 10 greens, keep the original order.
+    
     if (greenCount < 10) return cards;
 
-    // Copy + sort; never mutate the real state array.
     return [...cards].sort(
       (a, b) => stageRank[a.selectionStage] - stageRank[b.selectionStage]
     );
@@ -106,7 +105,6 @@ function App() {
     const element = pageRef.current;
     if (!element) return;
 
-    // Optional: temporarily unflip cards if needed
     setCards((prev) => prev.map((card) => ({ ...card, flipped: false })));
     await new Promise((res) => setTimeout(res, 200));
 
