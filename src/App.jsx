@@ -139,15 +139,8 @@ function App() {
   return (
     <>
       <div
-        className="flex flex-col justify-center items-center min-h-screen w-full bg-gradient-to-br from-[#ffffff] to-[#0affad] p-6 select-none"
+        className="flex flex-col justify-center items-center min-h-screen w-full p-6 select-none"
       >
-        <div className='flex items-center mb-8'>
-          <h2 className="text-2xl font-bold m-3 text-green-600">Zöld: még {10 - greenCount}</h2>
-          <h2 className="text-2xl font-bold m-3 text-blue-600">Kék: még {5 - blueCount}</h2>
-          <h2 className="text-2xl font-bold m-3 text-red-600">Piros: még {1 - redCount}</h2>
-
-        </div>
-
 
         <LayoutGroup>
           <div
@@ -179,31 +172,39 @@ function App() {
 
 
 
-        <div className="flex justify-center gap-4 mt-8">
-          <button
-            onClick={handleReset}
-            className="border border-[#111827] transition text-red-600 hover:scale-105 font-bold py-2 px-4 rounded"
-          >
-            Reset
-          </button>
+        <div className="w-full max-w-7xl flex justify-between items-center gap-4 mt-8">
+          {/* Left side buttons */}
+          <div className="flex gap-4">
+            <button
+              onClick={handleReset}
+              className="border border-[#111827] transition text-red-600 hover:scale-105 font-bold py-2 px-4 rounded"
+            >
+              Reset
+            </button>
 
-          <button
-            onClick={handleDownloadImage}
-            className="border transition hover:scale-105 text-[#111827] font-bold py-2 px-4 rounded"
-          >
-            Export (PDF)
-          </button>
+            <button
+              onClick={handleDownloadImage}
+              className="border transition hover:scale-105 text-[#111827] font-bold py-2 px-4 rounded"
+            >
+              Export (PDF)
+            </button>
 
-          {selectionComplete && allSelected && (
-            <div className="mt-6">
-              <button
-                onClick={() => setShowCategories((prev) => !prev)}
-                className="border transition hover:scale-105 text-[#111827] font-bold py-2 px-4 rounded"
-              >
-                {showCategories ? 'Elrejt' : 'Kategóriák'}
-              </button>
-            </div>
-          )}
+            {selectionComplete && allSelected && (
+                <button
+                  onClick={() => setShowCategories((prev) => !prev)}
+                  className="border transition hover:scale-105 text-[#111827] font-bold py-2 px-4 rounded"
+                >
+                  {showCategories ? 'Elrejt' : 'Kategóriák'}
+                </button>
+            )}
+          </div>
+
+          {/* Right side counters */}
+          <div className='flex items-center'>
+            <h2 className="text-xl font-bold m-3 text-green-600">Zöld: még {10 - greenCount}</h2>
+            <h2 className="text-xl font-bold m-3 text-blue-600">Kék: még {5 - blueCount}</h2>
+            <h2 className="text-xl font-bold m-3 text-red-600">Piros: még {1 - redCount}</h2>
+          </div>
         </div>
       </div>
     </>
