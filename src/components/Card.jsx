@@ -23,8 +23,8 @@ function Card({ card, onCardClick, showCategory }) {
         borderRadius: '0.5rem',
         padding: '1rem',
         cursor: 'pointer',
-        backgroundColor: '#ffffff',
-        color: '#111827',
+        background: 'linear-gradient(to bottom, #aebab7, #8e9e9b)',
+        color: '#ffffff',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
@@ -43,8 +43,8 @@ function Card({ card, onCardClick, showCategory }) {
           top: '0.5rem',
           left: '0.5rem',
           fontSize: '0.75rem',
-          fontStyle: 'italic',
-          color: '#111827'
+          fontWeight: 'bold',
+          color: '#ffffff'
         }}>
           {category}
         </div>
