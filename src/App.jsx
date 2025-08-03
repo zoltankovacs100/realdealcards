@@ -172,7 +172,7 @@ function App() {
 
 
 
-        <div className="w-full max-w-7xl flex justify-between items-center gap-4 mt-8">
+        <div className="w-full max-w-7xl flex flex-col lg:flex-row justify-center lg:justify-between items-center gap-4 mt-8">
           {/* Left side buttons */}
           <div className="flex gap-4">
             <button
