@@ -141,9 +141,6 @@ function App() {
       <div
         className="flex flex-col justify-center items-center min-h-screen w-full bg-gradient-to-br from-[#ffffff] to-[#0affad] p-6 select-none"
       >
-        <h1 className="text-3xl font-bold mb-8 mt-5 text-[#111827]">
-          Real Deal Cards
-        </h1>
         <div className='flex items-center mb-8'>
           <h2 className="text-2xl font-bold m-3 text-green-600">Zöld: még {10 - greenCount}</h2>
           <h2 className="text-2xl font-bold m-3 text-blue-600">Kék: még {5 - blueCount}</h2>
